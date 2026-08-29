@@ -84,6 +84,82 @@
   nav.toc a{color: var(--green-deep); text-decoration:none; border-bottom:1px dotted var(--gold);}
   nav.toc a:hover{color:var(--gold-deep);}
 
+  /* SEARCH PANEL */
+  .search-wrap{max-width: 900px; margin: 0 auto 30px; padding: 0 22px;}
+  .search-panel{
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 16px 20px;
+  }
+  .search-row{
+    display:flex; align-items:center; gap:10px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 12px;
+  }
+  .search-icon{font-size:1rem; opacity:.7;}
+  #searchInput{
+    flex:1; border:none; background:transparent; outline:none;
+    font-family:'Lora',serif; font-size:1rem; color: var(--ink); padding:6px 0;
+  }
+  #searchInput::placeholder{color:#9a9482;}
+  #searchClear{
+    border:none; background:transparent; color: var(--gold-deep); font-size:1.3rem;
+    cursor:pointer; line-height:1; padding:0 4px; display:none;
+  }
+  .search-meta{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top:10px; font-family:'Cairo',sans-serif; font-size:.82rem; color: var(--ink-soft);
+  }
+  #toggleIndexBtn{
+    border:1px solid var(--gold); background:#fff; color: var(--gold-deep);
+    border-radius:999px; padding:5px 14px; font-family:'Cairo',sans-serif; font-size:.78rem;
+    cursor:pointer; transition: background .15s ease;
+  }
+  #toggleIndexBtn:hover{background: var(--cream);}
+  .index-list{
+    margin-top: 14px; max-height: 420px; overflow-y:auto;
+    border-top: 1px solid var(--line); padding-top: 12px;
+  }
+  .index-group{margin-bottom: 14px;}
+  .index-group h4{
+    margin: 0 0 6px; font-family:'Cairo',sans-serif; font-size:.78rem; letter-spacing:1px;
+    text-transform:uppercase; color: var(--green-deep);
+    border-bottom: 1px dashed var(--line); padding-bottom:4px;
+  }
+  .index-group ul{list-style:none; margin:0; padding:0;}
+  .index-group li{margin-bottom:4px;}
+  .index-group a{
+    display:block; padding:6px 8px; border-radius:8px; text-decoration:none;
+    color: var(--ink); font-size:.88rem; line-height:1.4;
+  }
+  .index-group a:hover{background: var(--cream-2);}
+  .index-group a strong{color: var(--gold-deep); font-family:'Cairo',sans-serif; font-weight:700;}
+  .no-result{padding:14px; text-align:center; color: var(--ink-soft); font-size:.9rem;}
+
+  @keyframes highlightPulse{
+    0%{ box-shadow: 0 0 0 0 rgba(184,134,44,0.55); }
+    100%{ box-shadow: 0 0 0 14px rgba(184,134,44,0); }
+  }
+  .maqalah.highlight, .athar-item.highlight{
+    animation: highlightPulse 1.6s ease-out 1;
+    background: #fbf3dd;
+    border-radius: 12px;
+  }
+
+  #backToTopBtn{
+    position: fixed; right: 22px; bottom: 22px;
+    width: 46px; height: 46px; border-radius: 50%;
+    background: var(--green-deep); color:#fff; border:none;
+    display:none; align-items:center; justify-content:center;
+    font-size:1.2rem; cursor:pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    z-index: 40;
+  }
+  #backToTopBtn:hover{background: var(--green);}
+
   main{padding-bottom: 60px;}
 
   section.chapter{
@@ -297,6 +373,21 @@
     <li><a href="#diskusi">Bahan Diskusi &amp; Refleksi</a></li>
   </ol>
 </nav>
+
+<div class="search-wrap">
+  <div class="search-panel">
+    <div class="search-row">
+      <span class="search-icon">&#128269;</span>
+      <input type="text" id="searchInput" placeholder="Cari pasal, kata kunci Arab, atau terjemahan… (mis. 'sabar', 'zuhud', 'takwa')">
+      <button id="searchClear" type="button" title="Bersihkan pencarian">&times;</button>
+    </div>
+    <div class="search-meta">
+      <span id="resultCount">Memuat indeks…</span>
+      <button id="toggleIndexBtn" type="button">Tampilkan Indeks Lengkap ▾</button>
+    </div>
+    <div id="indexList" class="index-list" hidden></div>
+  </div>
+</div>
 
 <main class="wrap">
 
@@ -657,6 +748,143 @@
         </div>
       </div>
 
+      <div class="maqalah">
+        <span class="maq-num">Pasal 27</span>
+        <div class="arabic">
+          مَنْ نَظَرَ فِيْ دِيْنِهِ إِلَى مَنْ هُوَ فَوْقَهُ فَاقْتَدَى بِهِ، وَنَظَرَ فِيْ دُنْيَاهُ إِلَى مَنْ هُوَ دُوْنَهُ فَحَمِدَ اللهَ عَلَى مَا فَضَّلَهُ بِهِ عَلَيْهِ، كَتَبَهُ اللهُ شَاكِرًا صَابِرًا
+        </div>
+        <div class="translate">
+          <span class="label">Terjemahan</span>
+          Diriwayatkan dari Ibnu Umar, Nabi ﷺ bersabda: "Dua sifat, siapa yang memilikinya dicatat Allah
+          sebagai hamba yang bersyukur lagi bersabar: seseorang yang dalam urusan agamanya memandang kepada
+          orang yang lebih tinggi (lebih taat) darinya lalu ia mengikuti teladannya, dan dalam urusan
+          dunianya memandang kepada orang yang lebih rendah (lebih sedikit hartanya) darinya lalu ia
+          bersyukur kepada Allah atas kelebihan yang diberikan kepadanya."
+        </div>
+        <div class="explain">
+          <span class="label">Penjelasan</span>
+          Hadits riwayat At-Tirmidzi ini mengajarkan "arah pandang" yang tepat: dalam urusan ibadah dan
+          ketakwaan, hendaknya seseorang melihat ke atas — kepada mereka yang lebih saleh — agar terpacu
+          untuk terus memperbaiki diri, bukan cepat puas. Sebaliknya dalam urusan harta dan kenikmatan
+          dunia, hendaknya melihat ke bawah — kepada mereka yang kekurangan — agar senantiasa bersyukur dan
+          tidak iri hati. Sikap sebaliknya (memandang ke bawah dalam agama dan ke atas dalam dunia) justru
+          akan membuat seseorang sombong secara spiritual namun selalu merasa kurang secara materi.
+        </div>
+        <div class="lesson">
+          <span class="label">Poin untuk Diajarkan</span>
+          Ajarkan siswa untuk membalik kebiasaan umum media sosial saat ini (membandingkan pencapaian
+          duniawi ke atas, yang memicu iri) menjadi pola pandang hadits ini: bandingkan ketakwaan ke atas,
+          bandingkan nikmat dunia ke bawah.
+        </div>
+      </div>
+
+      <div class="maqalah">
+        <span class="maq-num">Pasal 12</span>
+        <div class="arabic">
+          لَا صَغِيْرَةَ مَعَ إِصْرَارٍ، وَلَا كَبِيْرَةَ مَعَ اسْتِغْفَارٍ
+        </div>
+        <div class="translate">
+          <span class="label">Terjemahan</span>
+          Nabi ﷺ bersabda: "Tidak ada dosa kecil jika dilakukan terus-menerus (tanpa penyesalan), dan
+          tidak ada dosa besar jika disertai istighfar (permohonan ampun yang sungguh-sungguh)."
+        </div>
+        <div class="explain">
+          <span class="label">Penjelasan</span>
+          Kaidah masyhur ini mengoreksi pandangan yang keliru tentang besar-kecilnya dosa. Dosa yang
+          tampak "kecil" — seperti berbohong sesekali atau menunda shalat — jika terus dilakukan berulang
+          tanpa rasa bersalah, lambat laun akan menjadi kebiasaan buruk yang menumpuk dan mengeraskan hati
+          layaknya dosa besar. Sebaliknya, dosa besar sekalipun jika benar-benar disesali dan diikuti
+          istighfar serta taubat yang tulus, akan dihapus oleh rahmat Allah. Yang menentukan bobot dosa
+          bukan semata jenisnya, tetapi sikap batin pelakunya terhadap dosa tersebut.
+        </div>
+        <div class="lesson">
+          <span class="label">Poin untuk Diajarkan</span>
+          Ajarkan pentingnya tidak meremehkan "dosa kecil" yang dilakukan berulang (seperti kebiasaan
+          menunda ibadah atau berbohong ringan), sekaligus menumbuhkan harapan bahwa pintu taubat selalu
+          terbuka bagi kesalahan sebesar apa pun.
+        </div>
+      </div>
+
+      <div class="maqalah">
+        <span class="maq-num">Doa Warisan</span>
+        <div class="arabic">
+          اَللّٰهُمَّ اغْفِرْ لِأُمَّةِ سَيِّدِنَا مُحَمَّدٍ مَغْفِرَةً عَامَّةً، اَللّٰهُمَّ ارْحَمْ أُمَّةَ سَيِّدِنَا مُحَمَّدٍ رَحْمَةً عَامَّةً
+        </div>
+        <div class="translate">
+          <span class="label">Terjemahan</span>
+          "Ya Allah, ampunilah umat Nabi Muhammad ﷺ dengan ampunan yang menyeluruh. Ya Allah, kasihilah
+          umat Nabi Muhammad ﷺ dengan kasih sayang yang menyeluruh. Ya Allah, tutupilah (aib) umat Nabi
+          Muhammad ﷺ, jagalah, perbaikilah, dan bebaskanlah umat Nabi Muhammad ﷺ dari segala kesulitan."
+        </div>
+        <div class="explain">
+          <span class="label">Penjelasan</span>
+          Penulis kitab menganjurkan doa ini dibaca rutin di antara sunnah dan fardhu shalat Subuh, sebagai
+          salah satu sebab meraih husnul khatimah (akhir hidup yang baik). Doa semacam ini mengajarkan
+          pentingnya mendoakan kebaikan bagi umat secara kolektif, bukan hanya untuk diri sendiri — sebuah
+          bentuk kepedulian sosial dalam wujud spiritual yang bisa diamalkan kapan saja, di mana saja.
+        </div>
+        <div class="lesson">
+          <span class="label">Poin untuk Diajarkan</span>
+          Ajak siswa membiasakan doa untuk kebaikan orang banyak (bukan hanya permintaan pribadi), sebagai
+          latihan memperluas kepedulian dan empati melalui ibadah.
+        </div>
+      </div>
+
+      <div class="maqalah">
+        <span class="maq-num">Pasal Tambahan</span>
+        <div class="arabic">
+          أَحَبُّ الْعِبَادِ إِلَى اللهِ تَعَالَى أَنْفَعُ النَّاسِ لِلنَّاسِ، وَأَفْضَلُ الْأَعْمَالِ إِدْخَالُ السُّرُوْرِ عَلَى قَلْبِ الْمُؤْمِنِ
+        </div>
+        <div class="translate">
+          <span class="label">Terjemahan</span>
+          Nabi ﷺ bersabda: "Hamba yang paling dicintai Allah adalah yang paling bermanfaat bagi manusia,
+          dan amal yang paling utama adalah memasukkan kegembiraan ke dalam hati seorang mukmin, dengan
+          menghilangkan laparnya, meringankan kesulitannya, atau melunaskan utangnya."
+        </div>
+        <div class="explain">
+          <span class="label">Penjelasan</span>
+          Hadits ini menjadi penguat dan penjelas bagi Pasal 1 di awal bab. Nabi ﷺ secara eksplisit
+          mendefinisikan siapa yang paling dicintai Allah — bukan yang paling banyak ritual ibadahnya semata,
+          melainkan yang paling luas manfaatnya bagi sesama. Tiga contoh konkret yang disebutkan (mengatasi
+          kelaparan, meringankan kesulitan, melunasi utang) menunjukkan bahwa kebaikan sosial yang paling
+          dihargai adalah yang menyentuh kebutuhan mendasar dan nyata orang lain, bukan sekadar simbolis.
+        </div>
+        <div class="lesson">
+          <span class="label">Poin untuk Diajarkan</span>
+          Ajak siswa mendata satu tindakan nyata pekan ini yang bisa "memasukkan kegembiraan" ke hati orang
+          lain — bisa sesederhana membantu teman yang kesulitan tugas atau berbagi bekal makanan.
+        </div>
+      </div>
+
+      <div class="maqalah">
+        <span class="maq-num">Kisah Hikmah</span>
+        <div class="arabic">
+          رُوِيَ أَنَّ اِبَنَ آَدَم يَقُوْلُ: مَا الَذِيْ قَدَّمَك؟ أَذَكُرُ أَعْمَالِيْ فَقَالَ: لَمْ أَقْبَلْهَا بِأَعْمَالِكَ بَلْ بِرَحْمَتِيْ لَكَ
+        </div>
+        <div class="translate">
+          <span class="label">Terjemahan</span>
+          Dikisahkan tentang seorang hamba yang bermimpi ditanya Allah, "Dengan apa engkau datang menghadap-Ku?"
+          Ia pun menyebutkan amal-amalnya satu per satu, namun Allah berfirman, "Aku tidak menerimamu karena
+          amal-amalmu itu, melainkan karena seekor lalat yang hinggap di tinta penamu ketika engkau hendak
+          menulis, lalu engkau berhenti menulis demi menjaga lalat itu minum — Aku menerimamu karena kasih
+          sayangmu itu."
+        </div>
+        <div class="explain">
+          <span class="label">Penjelasan</span>
+          Kisah ini — meski berbentuk hikayat pengingat, bukan hadits — mengandung pesan mendalam: diterimanya
+          seorang hamba di sisi Allah tidak selalu ditentukan oleh besar-kecilnya amal yang dibanggakan,
+          melainkan sering kali oleh ketulusan hati dalam perbuatan kecil yang tampak remeh, seperti kasih
+          sayang kepada makhluk sekecil apa pun. Ini mengajarkan agar tidak meremehkan kebaikan kecil dan
+          tidak pula sombong dengan amal besar.
+        </div>
+        <div class="lesson">
+          <span class="label">Poin untuk Diajarkan</span>
+          Tekankan kepada siswa bahwa kebaikan kecil dan tulus — menyayangi hewan, membantu tanpa pamrih,
+          bersikap lembut pada makhluk lemah — bisa jadi lebih bernilai di sisi Allah daripada amal besar
+          yang dilakukan tanpa ketulusan.
+        </div>
+      </div>
+
       <div class="discuss-box">
         <h3>Ringkasan Bab I</h3>
         <p>Bab Tsunai memuat 30 pasal, mencakup tema iman &amp; kemanfaatan sosial, ilmu &amp; ketakwaan,
@@ -750,6 +978,60 @@
             spiritual seseorang, bukan sekadar banyaknya pengetahuan teoretis.
           </div>
         </li>
+        <li class="athar-item">
+          <div class="arabic">
+            <span class="rawi">Kisah Ibrahim bin Adham</span>
+            سُئِلَ: بِمَ وَجَدْتَ الزُّهْدَ؟ قَالَ: بِثَلَاثَةِ أَشْيَاءَ: رَأَيْتُ الْقَبْرَ مُوْحِشًا وَلَيْسَ مَعِيْ مُؤْنِسٌ، وَرَأَيْتُ طَرِيْقًا طَوِيْلًا وَلَيْسَ مَعِيْ زَادٌ، وَرَأَيْتُ الْجَبَّارَ قَاضِيًا وَلَيْسَ مَعِيْ حُجَّةٌ
+          </div>
+          <div class="translate"><span class="label">Terjemahan</span>
+            Ibrahim bin Adham ditanya, "Dengan apa engkau menemukan (jalan) zuhud?" Ia menjawab, "Dengan
+            tiga perkara: aku melihat kubur begitu mencekam sedangkan tidak ada yang menemaniku; aku melihat
+            perjalanan (akhirat) begitu jauh sedangkan aku tidak membawa bekal; dan aku melihat Yang Maha
+            Perkasa sebagai Hakim, sedangkan aku tidak punya alasan pembelaan."
+          </div>
+          <div class="explain"><span class="label">Penjelasan</span>
+            Tiga renungan Ibrahim bin Adham ini adalah metode reflektif yang sangat manusiawi: memikirkan
+            kesendirian di alam kubur mendorong seseorang mempererat hubungan dengan Allah semasa hidup;
+            memikirkan panjangnya perjalanan akhirat mendorong seseorang memperbanyak bekal amal; dan
+            menyadari bahwa kelak dihadapkan kepada Hakim Yang Maha Adil tanpa bisa berkilah mendorong
+            kejujuran dan kehati-hatian dalam bertindak.
+          </div>
+        </li>
+        <li class="athar-item">
+          <div class="arabic">
+            <span class="rawi">Perkataan Ibnu Abbas</span>
+            الزُّهْدُ ثَلَاثَةُ أَحْرُفٍ: زَايٌ وَهَاءٌ وَدَالٌ، فَالزَّايُ زَادٌ لِلْمَعَادِ، وَالْهَاءُ هُدًى لِلدِّيْنِ، وَالدَّالُ دَوَامٌ عَلَى الطَّاعَةِ
+          </div>
+          <div class="translate"><span class="label">Terjemahan</span>
+            "Zuhud terdiri dari tiga huruf: za, ha, dal. Za berarti bekal (zad) untuk hari kembali; ha
+            berarti petunjuk (huda) bagi agama; dan dal berarti keajekan (dawam) dalam ketaatan."
+          </div>
+          <div class="explain"><span class="label">Penjelasan</span>
+            Ibnu Abbas menggunakan permainan huruf (akronim) dari kata "zuhud" (ز ه د) untuk memudahkan
+            pemahaman: zuhud sejati bukan berarti meninggalkan dunia secara fisik, melainkan tiga sikap
+            batin — selalu berorientasi pada bekal akhirat, berpegang pada petunjuk agama, dan konsisten
+            dalam ketaatan meski sedikit. Metode mnemonic seperti ini umum dipakai ulama klasik untuk
+            memudahkan hafalan santri.
+          </div>
+        </li>
+        <li class="athar-item">
+          <div class="arabic">
+            <span class="rawi">Perkataan Luqman Al-Hakim kepada putranya</span>
+            إِنَّ النَّاسَ ثَلَاثَةُ أَثْلَاثٍ: ثُلُثٌ لِلّٰهِ، وَثُلُثٌ لِنَفْسِهِ، وَثُلُثٌ لِلدُّوْدِ
+          </div>
+          <div class="translate"><span class="label">Terjemahan</span>
+            "Wahai anakku, sesungguhnya manusia terbagi tiga: sepertiga untuk Allah, sepertiga untuk
+            dirinya sendiri, dan sepertiga untuk ulat (tanah). Adapun yang untuk Allah adalah ruhnya, yang
+            untuk dirinya adalah amal perbuatannya, dan yang untuk ulat adalah jasadnya."
+          </div>
+          <div class="explain"><span class="label">Penjelasan</span>
+            Nasihat Luqman ini mengajarkan kesadaran akan hakikat diri manusia yang terdiri dari tiga
+            unsur bernasib berbeda: ruh yang kembali kepada Allah, amal yang menjadi milik pribadi dan
+            akan dipertanggungjawabkan, dan jasad yang pada akhirnya akan hancur dimakan tanah. Kesadaran
+            ini mendorong seseorang untuk tidak terlalu memuja fisik semata, karena bagian itu pasti akan
+            binasa, sementara ruh dan amal adalah bagian yang kekal nilainya.
+          </div>
+        </li>
       </ul>
     </div>
   </section>
@@ -824,6 +1106,57 @@
             munkar) dianggap belum lengkap.
           </div>
         </li>
+        <li class="athar-item">
+          <div class="arabic">
+            <span class="rawi">Perkataan Abu Bakar Ash-Shiddiq</span>
+            أَرْبَعَةٌ تَمَامُهَا بِأَرْبَعَةٍ: تَمَامُ الصَّلَاةِ بِسَجْدَتَيِ السَّهْوِ، وَالصَّوْمُ بِصَدَقَةِ الْفِطْرِ، وَالْحَجُّ بِالْفِدْيَةِ، وَالْإِيْمَانُ بِالْجِهَادِ
+          </div>
+          <div class="translate"><span class="label">Terjemahan</span>
+            "Empat perkara disempurnakan dengan empat hal: shalat disempurnakan dengan sujud sahwi, puasa
+            disempurnakan dengan zakat fitrah, haji disempurnakan dengan fidyah/dam (bila diperlukan), dan
+            iman disempurnakan dengan jihad (kesungguhan berjuang di jalan Allah)."
+          </div>
+          <div class="explain"><span class="label">Penjelasan</span>
+            Nasihat ini menunjukkan bahwa banyak ibadah pokok memiliki "penyempurna" yang melengkapi
+            kekurangannya. Ini mengajarkan sikap realistis dalam beragama: manusia tidak luput dari
+            kesalahan teknis dalam ibadah (seperti lupa dalam shalat), namun syariat menyediakan mekanisme
+            penyempurna agar ibadah tetap sah dan bernilai penuh di sisi Allah.
+          </div>
+        </li>
+        <li class="athar-item">
+          <div class="arabic">
+            <span class="rawi">Perkataan Ali bin Abi Thalib</span>
+            الصَّلَاةُ عِمَادُ الدِّيْنِ وَالصَّمْتُ أَفْضَلُ، وَالصَّدَقَةُ تُطْفِئُ غَضَبَ الرَّبِّ وَالصَّمْتُ أَفْضَلُ، وَالصَّوْمُ جُنَّةٌ مِنَ النَّارِ وَالصَّمْتُ أَفْضَلُ، وَالْجِهَادُ سَنَامُ الدِّيْنِ وَالصَّمْتُ أَفْضَلُ
+          </div>
+          <div class="translate"><span class="label">Terjemahan</span>
+            "Shalat adalah tiang agama, namun diam (menjaga lisan) lebih utama. Sedekah memadamkan murka
+            Allah, namun diam lebih utama. Puasa adalah perisai dari neraka, namun diam lebih utama. Jihad
+            adalah puncak agama, namun diam lebih utama."
+          </div>
+          <div class="explain"><span class="label">Penjelasan</span>
+            Pengulangan frasa "diam lebih utama" bukan berarti meremehkan empat ibadah pokok tersebut,
+            melainkan penekanan bahwa menjaga lisan dari perkataan sia-sia, dusta, dan ghibah adalah fondasi
+            yang menopang keabsahan dan keberkahan seluruh ibadah lainnya. Tanpa kendali lisan, pahala
+            ibadah besar sekalipun bisa tergerus oleh dosa lisan.
+          </div>
+        </li>
+        <li class="athar-item">
+          <div class="arabic">
+            <span class="rawi">Perkataan Ali bin Abi Thalib</span>
+            مَنْ جَمَعَ سِتَّ خِصَالٍ لَمْ يَدَعْ لِلْجَنَّةِ مَطْلَبًا وَلَا عَنِ النَّارِ مَهْرَبًا: عَرَفَ اللهَ فَأَطَاعَهُ، وَعَرَفَ الشَّيْطَانَ فَعَصَاهُ، وَعَرَفَ الْآخِرَةَ فَطَلَبَهَا، وَعَرَفَ الدُّنْيَا فَرَفَضَهَا
+          </div>
+          <div class="translate"><span class="label">Terjemahan</span>
+            "Barang siapa mengumpulkan (sikap mengenal dengan benar) empat perkara ini, ia tidak perlu lagi
+            mencari-cari jalan menuju surga atau menghindar dari neraka (karena keduanya sudah pasti
+            diraih): mengenal Allah lalu menaati-Nya, mengenal setan lalu memusuhinya, mengenal akhirat lalu
+            mengejarnya, dan mengenal dunia lalu tidak memperbudaknya."
+          </div>
+          <div class="explain"><span class="label">Penjelasan</span>
+            Ali bin Abi Thalib menegaskan bahwa jaminan keselamatan bukan sekadar soal amal lahiriah,
+            melainkan soal "mengenal" (ma'rifah) yang tepat terhadap objek-objek utama kehidupan.
+            Pengenalan yang benar akan otomatis melahirkan sikap yang benar pula.
+          </div>
+        </li>
       </ul>
     </div>
   </section>
@@ -896,6 +1229,62 @@
             dari ketergantungan pada harta, bukan menolak harta secara mutlak.
           </div>
         </li>
+        <li class="athar-item">
+          <div class="arabic">
+            <span class="rawi">Perkataan Yahya bin Mu'adz Ar-Razi</span>
+            مَنْ كَثُرَ شِبَعُهُ كَثُرَ لَحْمُهُ، وَمَنْ كَثُرَ لَحْمُهُ كَثُرَتْ شَهْوَتُهُ، وَمَنْ كَثُرَتْ شَهْوَتُهُ كَثُرَتْ ذُنُوْبُهُ، وَمَنْ كَثُرَتْ ذُنُوْبُهُ قَسَا قَلْبُهُ
+          </div>
+          <div class="translate"><span class="label">Terjemahan</span>
+            "Barang siapa banyak kenyangnya, banyak pula dagingnya (tubuhnya menjadi berlebih); barang
+            siapa banyak dagingnya, besar pula syahwatnya; barang siapa besar syahwatnya, banyak pula
+            dosanya; dan barang siapa banyak dosanya, keraslah hatinya hingga tenggelam dalam berbagai
+            bencana dunia dan tipu dayanya."
+          </div>
+          <div class="explain"><span class="label">Penjelasan</span>
+            Rangkaian sebab-akibat ini menjelaskan hubungan erat antara pola makan berlebihan dengan
+            kualitas spiritual seseorang. Dalam tradisi tasawuf, mengendalikan makan (bukan sekadar
+            berpuasa wajib, tetapi tidak berlebihan dalam makan sehari-hari) dipandang sebagai latihan dasar
+            untuk mengendalikan syahwat yang lebih besar, karena perut yang terlalu kenyang cenderung
+            membuat hati menjadi berat dan malas beribadah.
+          </div>
+        </li>
+        <li class="athar-item">
+          <div class="arabic">
+            <span class="rawi">Perkataan Abdullah Al-Anthaki</span>
+            خَمْسَةٌ هُنَّ مِنْ دَوَاءِ الْقَلْبِ: مُجَالَسَةُ الصَّالِحِيْنَ، وَقِرَاءَةُ الْقُرْآنِ، وَخَلَاءُ الْبَطْنِ، وَقِيَامُ اللَّيْلِ، وَالتَّضَرُّعُ عِنْدَ الصَّبَاحِ
+          </div>
+          <div class="translate"><span class="label">Terjemahan</span>
+            "Lima perkara adalah obat bagi hati: bergaul dengan orang-orang saleh, membaca Al-Qur'an,
+            mengosongkan perut (tidak berlebihan makan), shalat malam, dan bermunajat dengan penuh
+            kerendahan hati di waktu sahur (menjelang subuh)."
+          </div>
+          <div class="explain"><span class="label">Penjelasan</span>
+            Lima resep penyembuh hati ini bersifat sangat praktis dan masih relevan diajarkan hingga kini:
+            lingkungan pergaulan yang baik, asupan spiritual dari Al-Qur'an, pengendalian pola makan, ibadah
+            malam yang melatih kesungguhan, dan doa di waktu-waktu mustajab. Kelimanya bisa dijadikan
+            checklist harian sederhana bagi siapa saja yang ingin memperbaiki kualitas hatinya.
+          </div>
+        </li>
+        <li class="athar-item">
+          <div class="arabic">
+            <span class="rawi">Perkataan Abdullah bin Amr bin Ash</span>
+            خَمْسٌ مَنْ كُنَّ فِيْهِ سَعِدَ فِيْ الدُّنْيَا وَالْآخِرَةِ: أَنْ يَذْكُرَ لَا إِلٰهَ إِلَّا اللهُ مُحَمَّدٌ رَسُوْلُ اللهِ وَقْتًا بَعْدَ وَقْتٍ، وَإِذَا ابْتُلِيَ بِبَلِيَّةٍ قَالَ إِنَّا لِلّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُوْنَ
+          </div>
+          <div class="translate"><span class="label">Terjemahan</span>
+            "Lima perkara, siapa yang memilikinya akan berbahagia di dunia dan akhirat: senantiasa mengucap
+            kalimat tauhid dari waktu ke waktu; ketika tertimpa musibah mengucap <em>innā lillāhi wa innā
+            ilaihi rāji'ūn</em>; ketika mendapat nikmat mengucap <em>alhamdulillāhi rabbil 'ālamīn</em> sebagai
+            rasa syukur; ketika memulai sesuatu mengucap <em>bismillāhir rahmānir rahīm</em>; dan ketika
+            terlanjur berbuat dosa segera mengucap <em>astaghfirullāhal 'azhīm</em> serta bertaubat kepada-Nya."
+          </div>
+          <div class="explain"><span class="label">Penjelasan</span>
+            Lima kebiasaan lisan ini sederhana namun sangat kuat karena mencakup seluruh situasi hidup
+            manusia: saat tenang (dzikir), saat tertimpa musibah (istirja'), saat mendapat nikmat (syukur),
+            saat memulai sesuatu (basmalah), dan saat terlanjur berbuat salah (istighfar). Bila dibiasakan,
+            kelima ucapan ini akan menjadikan lisan senantiasa produktif menyebut nama Allah dalam setiap
+            keadaan, bukan hanya saat beribadah formal.
+          </div>
+        </li>
       </ul>
     </div>
   </section>
@@ -950,6 +1339,48 @@
             seluruh malam-malam akhir Ramadhan; karena tidak tahu siapa wali Allah di sekitarnya, seseorang
             akan menghormati semua orang; dan karena tidak tahu kapan ajal tiba, seseorang akan senantiasa
             siap sedia dengan amal saleh.
+          </div>
+        </li>
+        <li class="athar-item">
+          <div class="arabic">
+            <span class="rawi">Perkataan Utsman bin Affan</span>
+            إِنَّ الْمُؤْمِنَ فِيْ سِتَّةِ أَنْوَاعٍ مِنَ الْخَوْفِ: أَحَدُهَا مِنْ قِبَلِ اللهِ أَنْ يَأْخُذَ مِنْهُ الْإِيْمَانَ، وَالثَّانِيْ مِنْ قِبَلِ الْحَفَظَةِ، وَالثَّالِثُ مِنْ قِبَلِ الشَّيْطَانِ، وَالرَّابِعُ مِنْ قِبَلِ مَلَكِ الْمَوْتِ، وَالْخَامِسُ مِنْ قِبَلِ الدُّنْيَا، وَالسَّادِسُ مِنْ قِبَلِ الْأَهْلِ وَالْعِيَالِ
+          </div>
+          <div class="translate"><span class="label">Terjemahan</span>
+            "Sesungguhnya seorang mukmin senantiasa berada dalam enam macam kekhawatiran: khawatir Allah
+            mencabut imannya, khawatir para malaikat pencatat mencatat sesuatu yang akan mempermalukannya
+            kelak, khawatir setan membatalkan amalnya, khawatir malaikat maut menjemputnya dalam keadaan
+            lalai, khawatir tertipu oleh dunia hingga lupa akhirat, dan khawatir disibukkan oleh keluarga
+            sehingga lalai mengingat Allah."
+          </div>
+          <div class="explain"><span class="label">Penjelasan</span>
+            Enam kekhawatiran ini menggambarkan sikap batin seorang mukmin sejati yang tidak pernah merasa
+            aman dari kemungkinan tergelincir (disebut dalam ilmu tasawuf sebagai <em>khauf</em>). Sikap
+            ini bukan kecemasan berlebihan yang melumpuhkan, melainkan kewaspadaan sehat yang justru
+            mendorong seseorang untuk terus memperbaiki diri dan tidak pernah merasa cukup dengan amal
+            yang telah dilakukan.
+          </div>
+        </li>
+        <li class="athar-item">
+          <div class="arabic">
+            <span class="rawi">Hadits Nabi ﷺ</span>
+            سِتَّةُ أَشْيَاءَ هُنَّ غَرِيْبَةٌ فِيْ سِتَّةِ مَوَاضِعَ: الْمَسْجِدُ غَرِيْبٌ فِيْمَا بَيْنَ قَوْمٍ لَا يُصَلُّوْنَ فِيْهِ، وَالْمُصْحَفُ غَرِيْبٌ فِيْ مَنْزِلِ قَوْمٍ لَا يَقْرَؤُوْنَ فِيْهِ، وَالْقُرْآنُ غَرِيْبٌ فِيْ جَوْفِ الْفَاسِقِ
+          </div>
+          <div class="translate"><span class="label">Terjemahan</span>
+            "Enam hal terasa asing pada enam tempat: masjid terasa asing di tengah kaum yang tidak
+            menegakkan shalat di dalamnya, mushaf terasa asing di rumah kaum yang tidak membacanya,
+            Al-Qur'an terasa asing dalam dada orang yang gemar berbuat fasik, wanita muslimah yang saleh
+            terasa asing di tangan suami yang zalim dan berakhlak buruk, lelaki muslim yang saleh terasa
+            asing di tangan istri yang berakhlak buruk, dan orang berilmu terasa asing di tengah kaum yang
+            enggan mendengarkannya."
+          </div>
+          <div class="explain"><span class="label">Penjelasan</span>
+            Hadits ini menggunakan kata "asing" (gharib) secara metaforis untuk menggambarkan
+            ketidaksesuaian antara sesuatu yang mulia dengan lingkungan yang tidak menghargainya. Pesannya
+            relevan lintas zaman: sebuah kebaikan — baik berupa tempat ibadah, kitab suci, ilmu, maupun
+            pasangan yang saleh — akan kehilangan fungsinya bila berada di tengah lingkungan yang tidak
+            peduli atau bahkan menyia-nyiakannya. Ini mengajak refleksi tentang pentingnya menciptakan
+            lingkungan yang selaras dengan nilai-nilai kebaikan yang dianut.
           </div>
         </li>
       </ul>
@@ -1009,6 +1440,66 @@
             Ini adalah peringatan penting tentang bahaya menganggap remeh perkataan dan candaan berlebihan.
           </div>
         </li>
+        <li class="athar-item">
+          <div class="arabic">
+            <span class="rawi">Perkataan Ali bin Abi Thalib</span>
+            حَقٌّ عَلَى الْعَاقِلِ أَنْ يَخْتَارَ سَبْعًا عَلَى سَبْعٍ: الْفَقْرَ عَلَى الْغِنَى، وَالذُّلَّ عَلَى الْعِزِّ، وَالتَّوَاضُعَ عَلَى الْكِبْرِ، وَالْجُوْعَ عَلَى الشِّبَعِ، وَالْغَمَّ عَلَى السُّرُوْرِ، وَالدُّوْنَ عَلَى الْمُرْتَفِعِ، وَالْمَوْتَ عَلَى الْحَيَاةِ
+          </div>
+          <div class="translate"><span class="label">Terjemahan</span>
+            Dari Ibnu Abbas: "Sudah sepatutnya orang yang berakal memilih tujuh hal berikut atas tujuh
+            lawannya (bila diperlukan demi akhirat): kefakiran atas kekayaan, kerendahan atas kemuliaan
+            (dunia), sikap tawadhu' atas kesombongan, lapar atas kenyang, kesedihan (karena Allah) atas
+            kegembiraan (dunia), kedudukan rendah atas kedudukan tinggi, dan kematian (yang baik) atas
+            kehidupan (yang penuh dosa)."
+          </div>
+          <div class="explain"><span class="label">Penjelasan</span>
+            Nasihat ini bukan ajakan untuk mencari penderitaan, melainkan penegasan skala prioritas: bila
+            seseorang dihadapkan pada pilihan antara kenyamanan duniawi sesaat dengan keselamatan agamanya,
+            hendaklah ia mengutamakan yang kedua. Ini adalah latihan mental untuk tidak menjadikan
+            kenikmatan dunia sebagai standar utama dalam mengambil keputusan hidup.
+          </div>
+        </li>
+        <li class="athar-item">
+          <div class="arabic">
+            <span class="rawi">Hadits Nabi ﷺ</span>
+            الشُّهَدَاءُ سَبْعَةٌ سِوَى الْمَقْتُوْلِ فِيْ سَبِيْلِ اللهِ: الْمَبْطُوْنُ شَهِيْدٌ، وَالْغَرِيْقُ شَهِيْدٌ، وَصَاحِبُ ذَاتِ الْجَنْبِ شَهِيْدٌ، وَالْمَطْعُوْنُ شَهِيْدٌ، وَالْحَرِيْقُ شَهِيْدٌ، وَالْمَيِّتُ تَحْتَ الْهَدْمِ شَهِيْدٌ، وَالْمَرْأَةُ الَّتِيْ مَاتَتْ عَنِ الْوِلَادَةِ شَهِيْدٌ
+          </div>
+          <div class="translate"><span class="label">Terjemahan</span>
+            "Para syuhada itu ada tujuh golongan selain yang gugur di jalan Allah: orang yang meninggal
+            karena sakit perut (penyakit dalam), orang yang tenggelam, orang yang meninggal karena radang
+            selaput dada, orang yang meninggal karena wabah/penyakit menular, orang yang meninggal terbakar,
+            orang yang tertimpa reruntuhan, dan wanita yang meninggal karena melahirkan."
+          </div>
+          <div class="explain"><span class="label">Penjelasan</span>
+            Hadits ini memperluas makna "syahid" (mati syahid) tidak hanya terbatas pada gugur di medan
+            perang, tetapi juga mencakup mereka yang meninggal karena musibah, sakit, atau dalam proses
+            memberi kehidupan (melahirkan). Ini memberikan penghiburan besar bagi keluarga yang kehilangan
+            orang tercinta karena sebab-sebab tersebut, sekaligus mengajarkan bahwa kemuliaan di sisi Allah
+            tidak selalu identik dengan kematian di medan perang.
+          </div>
+        </li>
+        <li class="athar-item">
+          <div class="arabic">
+            <span class="rawi">Perkataan Abu Bakar Ash-Shiddiq</span>
+            الْبَخِيْلُ لَا يَخْلُوْ مِنْ إِحْدَى السَّبْعِ: إِمَّا أَنْ يَمُوْتَ فَيَرِثُهُ مَنْ يُنْفِقُهُ لِغَيْرِ مَا أَمَرَ اللهُ، أَوْ يُسَلِّطَ اللهُ عَلَيْهِ سُلْطَانًا جَائِرًا فَيَأْخُذَهُ مِنْهُ
+          </div>
+          <div class="translate"><span class="label">Terjemahan</span>
+            "Orang yang kikir tidak lepas dari salah satu dari tujuh kemungkinan: bisa jadi ia meninggal
+            lalu hartanya diwarisi orang yang membelanjakannya bukan pada jalan yang diperintahkan Allah;
+            atau Allah menguasakan penguasa zalim yang merampasnya; atau muncul syahwat dalam dirinya yang
+            justru menghabiskan hartanya; atau ia nekat membangun sesuatu yang sia-sia di lahan yang tidak
+            produktif hingga hartanya habis; atau ia tertimpa musibah seperti kebakaran, kebanjiran, atau
+            pencurian; atau ia sakit berkepanjangan hingga hartanya habis untuk berobat; atau ia menguburnya
+            di suatu tempat lalu lupa di mana menyimpannya."
+          </div>
+          <div class="explain"><span class="label">Penjelasan</span>
+            Nasihat Abu Bakar ini adalah sindiran tajam bagi sifat kikir: harta yang ditahan mati-matian
+            dari kewajiban zakat dan sedekah pada akhirnya tetap akan lepas dari tangan pemiliknya melalui
+            salah satu dari tujuh jalan di atas — hanya saja tanpa pahala, bahkan bisa jadi menjadi beban
+            dosa. Pesan ini mengajak untuk membelanjakan harta di jalan kebaikan selagi masih memiliki
+            kendali atasnya, karena cepat atau lambat harta itu akan berpindah tangan juga.
+          </div>
+        </li>
       </ul>
     </div>
   </section>
@@ -1058,6 +1549,49 @@
             mulia. Begitu pula sedekah yang disertai mengungkit-ungkit kebaikan akan kehilangan nilai
             spiritualnya (sesuai QS. Al-Baqarah: 264), sedangkan yang dilakukan tanpa mengungkit tetap
             terjaga keindahannya.
+          </div>
+        </li>
+        <li class="athar-item">
+          <div class="arabic">
+            <span class="rawi">Perkataan Umar bin Khattab</span>
+            مَنْ تَرَكَ فُضُوْلَ الْكَلَامِ مُنِحَ الْحِكْمَةَ، وَمَنْ تَرَكَ فُضُوْلَ النَّظَرِ مُنِحَ خُشُوْعَ الْقَلْبِ، وَمَنْ تَرَكَ فُضُوْلَ الطَّعَامِ مُنِحَ لَذَّةَ الْعِبَادَةِ
+          </div>
+          <div class="translate"><span class="label">Terjemahan</span>
+            "Barang siapa meninggalkan bicara yang berlebihan, ia dianugerahi hikmah. Barang siapa
+            meninggalkan pandangan yang berlebihan (menjaga mata), ia dianugerahi kekhusyukan hati. Barang
+            siapa meninggalkan makan yang berlebihan, ia dianugerahi kelezatan beribadah. Barang siapa
+            meninggalkan tawa berlebihan, ia dianugerahi kewibawaan. Barang siapa meninggalkan senda gurau
+            berlebihan, ia dianugerahi keagungan (harga diri). Barang siapa meninggalkan cinta dunia, ia
+            dianugerahi cinta akhirat. Barang siapa meninggalkan sibuk mengurusi aib orang lain, ia
+            dianugerahi kemampuan memperbaiki aibnya sendiri. Dan barang siapa meninggalkan sikap mencari-cari
+            keburukan sesama, ia dianugerahi kebebasan dari sifat munafik."
+          </div>
+          <div class="explain"><span class="label">Penjelasan</span>
+            Delapan pasal Umar bin Khattab ini adalah daftar "tinggalkan-dapatkan" yang sangat aplikatif:
+            setiap kelebihan/pemborosan (bicara, memandang, makan, tertawa, bercanda, cinta dunia, sibuk
+            mengurus aib orang lain, mencari kesalahan sesama) jika ditinggalkan, akan digantikan Allah
+            dengan anugerah batin yang jauh lebih berharga. Ini adalah rumus sederhana namun mendalam
+            tentang bagaimana pengendalian diri berbuah kebaikan spiritual.
+          </div>
+        </li>
+        <li class="athar-item">
+          <div class="arabic">
+            <span class="rawi">Perkataan Utsman bin Affan</span>
+            عَلَامَاتُ الْعَارِفِيْنَ ثَمَانِيَةُ أَشْيَاءَ: قَلْبُهُ مَعَ الْخَوْفِ وَالرَّجَاءِ، وَلِسَانُهُ مَعَ الْحَمْدِ وَالثَّنَاءِ، وَعَيْنَاهُ مَعَ الْحَيَاءِ وَالْبُكَاءِ، وَإِرَادَتُهُ مَعَ التَّرْكِ وَالرِّضَاءِ
+          </div>
+          <div class="translate"><span class="label">Terjemahan</span>
+            "Tanda-tanda orang yang benar-benar mengenal Allah (al-'arifin) ada delapan: hatinya senantiasa
+            berada di antara rasa takut dan harap; lisannya senantiasa dipenuhi puji dan syukur; kedua
+            matanya senantiasa dihiasi rasa malu (kepada Allah) dan tangisan; dan kehendaknya senantiasa
+            berada di antara meninggalkan (dunia) dan ridha (menerima ketetapan Allah)."
+          </div>
+          <div class="explain"><span class="label">Penjelasan</span>
+            Delapan tanda ini sebenarnya tersusun dari empat pasangan kondisi batin yang harus hadir
+            berimbang — bukan berat sebelah. Hati yang hanya takut tanpa harap akan berujung putus asa,
+            sedangkan yang hanya berharap tanpa takut akan berujung lalai. Begitu pula lisan yang memuji
+            tanpa disertai kesadaran akan kekurangan diri, atau mata yang menangis tanpa disertai rasa malu
+            yang tulus, belum mencerminkan makrifat yang utuh. Keseimbangan inilah yang menjadi ciri
+            kematangan spiritual seorang 'arif.
           </div>
         </li>
       </ul>
@@ -1110,6 +1644,48 @@
             hukuman. Sedangkan tangisan karena takut "terputus" dari kedekatan dengan Allah adalah tingkatan
             tertinggi — ciri khas para pecinta sejati (muhibbin) yang lebih takut kehilangan kedekatan
             spiritual daripada takut hukuman itu sendiri.
+          </div>
+        </li>
+        <li class="athar-item">
+          <div class="arabic">
+            <span class="rawi">Perkataan Abu Bakar Ash-Shiddiq</span>
+            الْعِبَادُ ثَلَاثَةُ أَصْنَافٍ، لِكُلِّ صِنْفٍ ثَلَاثُ عَلَامَاتٍ: صِنْفٌ يَعْبُدُوْنَ اللهَ عَلَى سَبِيْلِ الْخَوْفِ، وَصِنْفٌ عَلَى سَبِيْلِ الرَّجَاءِ، وَصِنْفٌ عَلَى سَبِيْلِ الْحُبِّ
+          </div>
+          <div class="translate"><span class="label">Terjemahan</span>
+            "Para hamba (yang beribadah) terbagi tiga golongan, masing-masing memiliki tiga tanda: golongan
+            yang beribadah karena takut (khauf) — tandanya merendahkan diri, menganggap kecil kebaikannya,
+            dan menganggap besar dosanya; golongan yang beribadah karena mengharap (raja') — tandanya
+            menjadi teladan bagi manusia, paling dermawan dengan hartanya, dan paling berbaik sangka kepada
+            Allah; dan golongan yang beribadah karena cinta (mahabbah) — tandanya memberikan apa yang
+            dicintainya tanpa peduli asalkan Tuhannya ridha, beramal meski bertentangan dengan keinginan
+            dirinya demi keridhaan Tuhannya, dan senantiasa bersama Tuhannya dalam segala perintah dan
+            larangan-Nya."
+          </div>
+          <div class="explain"><span class="label">Penjelasan</span>
+            Klasifikasi Abu Bakar ini menjadi kerangka klasik dalam ilmu tasawuf untuk memahami tiga motif
+            dasar ibadah manusia — takut, harap, dan cinta — yang idealnya harus hadir bersamaan secara
+            seimbang (tidak hanya salah satunya). Golongan pecinta (muhibbin) dianggap sebagai tingkatan
+            tertinggi karena ibadahnya tidak lagi didorong pamrih surga atau ketakutan neraka, melainkan
+            murni karena kerinduan kepada Allah semata.
+          </div>
+        </li>
+        <li class="athar-item">
+          <div class="arabic">
+            <span class="rawi">Wahyu kepada Nabi Musa 'alaihissalam</span>
+            أَوْحَى اللهُ تَعَالَى إِلَى مُوْسَى بْنِ عِمْرَانَ فِيْ التَّوْرَاةِ أَنَّ أُمَّهَاتِ الْخَطَايَا ثَلَاثَةٌ: الْكِبْرُ، وَالْحَسَدُ، وَالْحِرْصُ، فَنَشَأَ مِنْهَا سِتَّةٌ فَصِرْنَ تِسْعَةً
+          </div>
+          <div class="translate"><span class="label">Terjemahan</span>
+            "Allah mewahyukan kepada Musa bin Imran dalam Taurat bahwa induk segala kesalahan ada tiga:
+            sombong, dengki, dan tamak. Dari tiga induk ini tumbuh enam cabang, sehingga menjadi sembilan:
+            (dari sombong, dengki, dan tamak lahir) rasa selalu ingin kenyang, gemar tidur berlebihan,
+            gemar bersantai berlebihan, cinta harta, cinta pujian dan sanjungan, serta cinta kedudukan."
+          </div>
+          <div class="explain"><span class="label">Penjelasan</span>
+            Penjelasan ini memetakan "akar penyakit hati" secara berjenjang: tiga sifat induk (sombong,
+            dengki, tamak) melahirkan enam kecenderungan turunan yang tampak lebih halus dan mudah luput
+            dari perhatian — seperti kegemaran bersantai atau cinta pujian. Peta sembilan cabang dosa ini
+            mengajarkan pentingnya menelusuri sumber suatu kebiasaan buruk hingga ke akarnya, bukan hanya
+            menangani gejalanya saja.
           </div>
         </li>
       </ul>
@@ -1194,6 +1770,48 @@
             siswa dalam berbagai peran hidup mereka.
           </div>
         </li>
+        <li class="athar-item">
+          <div class="arabic">
+            <span class="rawi">Wasiat Wahb bin Munabbih</span>
+            مَنْ تَزَوَّدَ فِيْ الدُّنْيَا صَارَ يَوْمَ الْقِيَامَةِ آمِنًا مِنْ عَذَابِ اللهِ، وَمَنْ تَرَكَ الْحَسَدَ صَارَ يَوْمَ الْقِيَامَةِ مَحْمُوْدًا عَلَى رُؤُوْسِ الْخَلَائِقِ
+          </div>
+          <div class="translate"><span class="label">Terjemahan</span>
+            "Barang siapa mempersiapkan bekal (amal) di dunia, ia akan aman dari siksa Allah pada hari
+            kiamat. Barang siapa meninggalkan dengki, ia akan dipuji di hadapan seluruh makhluk. Barang
+            siapa meninggalkan cinta kedudukan, ia akan mulia di sisi Allah Yang Maha Perkasa. Barang siapa
+            yang menunaikan kebutuhan sesama, Allah akan memudahkan urusannya di dunia dan akhirat. Barang
+            siapa ingin memiliki hati yang khusyuk, lisan yang berzikir, dan badan yang sabar, hendaklah ia
+            memperbanyak istighfar bagi kaum mukminin dan mukminat."
+          </div>
+          <div class="explain"><span class="label">Penjelasan</span>
+            Sebagai penutup seluruh rangkaian kitab, wasiat panjang Wahb bin Munabbih ini merangkum kembali
+            tema besar yang menjadi benang merah seluruh bab: persiapan bekal akhirat, penyucian hati dari
+            penyakit-penyakit batin seperti dengki dan cinta kedudukan, kepedulian sosial, dan istighfar
+            sebagai penutup dan penyempurna seluruh amal. Ini menegaskan bahwa keseluruhan kitab bermuara
+            pada satu tujuan: kesiapan menyambut hari kembali dengan hati yang bersih dan amal yang cukup.
+          </div>
+        </li>
+        <li class="athar-item">
+          <div class="arabic">
+            <span class="rawi">Hadits Nabi ﷺ</span>
+            الْعَافِيَةُ عَلَى عَشَرَةِ أَوْجُهٍ، خَمْسَةٌ فِيْ الدُّنْيَا وَخَمْسَةٌ فِيْ الْآخِرَةِ
+          </div>
+          <div class="translate"><span class="label">Terjemahan</span>
+            "Kesejahteraan (afiyah) itu terwujud dalam sepuluh bentuk, lima di dunia dan lima di akhirat.
+            Yang di dunia adalah: ilmu, ibadah, rezeki yang halal, kesabaran menghadapi kesulitan, dan
+            syukur atas nikmat. Adapun yang di akhirat: didatangi malaikat maut dengan penuh kasih dan
+            kelembutan, tidak digentarkan oleh pertanyaan Munkar-Nakir di alam kubur, merasa aman pada
+            kedahsyatan hari kiamat, dihapuskan keburukannya dan diterima kebaikannya, serta melintasi
+            shirath secepat kilat hingga masuk surga dengan selamat."
+          </div>
+          <div class="explain"><span class="label">Penjelasan</span>
+            Hadits penutup ini secara indah merangkai konsep "kesejahteraan sejati" yang utuh — mencakup
+            dimensi dunia (ilmu, ibadah, rezeki halal, kesabaran, syukur) dan dimensi akhirat (ketenangan
+            di alam kubur hingga keselamatan di surga). Ini menegaskan pesan inti seluruh kitab: bahwa
+            persiapan menghadapi hari kembali tidak memisahkan antara kebahagiaan dunia dan akhirat,
+            melainkan menyatukan keduanya melalui lima sikap dasar yang bisa dilatih sejak sekarang.
+          </div>
+        </li>
       </ul>
 
       <div class="discuss-box">
@@ -1260,11 +1878,156 @@
 
 </main>
 
+<button id="backToTopBtn" title="Kembali ke atas">&uarr;</button>
+
 <footer>
   <div class="ornament">۞</div>
   <div>Modul pembelajaran ini disusun untuk kebutuhan kajian akhlak dan tasawuf tingkat dasar-menengah.</div>
   <div style="margin-top:10px;">&copy; 2026 by Achmad Fauzi &nbsp;|&nbsp; Email: vaozeei@gmail.com</div>
 </footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('main .maqalah, main .athar-item'));
+  var indexList = document.getElementById('indexList');
+  var searchInput = document.getElementById('searchInput');
+  var searchClear = document.getElementById('searchClear');
+  var resultCount = document.getElementById('resultCount');
+  var toggleBtn = document.getElementById('toggleIndexBtn');
+  var backBtn = document.getElementById('backToTopBtn');
+  var groups = {};
+  var order = [];
+  var counter = 0;
+
+  items.forEach(function (el) {
+    counter++;
+    if (!el.id) { el.id = 'item-' + counter; }
+
+    var chapterSection = el.closest('section.chapter');
+    var chapterTitle = 'Lainnya';
+    if (chapterSection) {
+      var h2 = chapterSection.querySelector('.chapter-head h2');
+      if (h2) { chapterTitle = h2.textContent.trim(); }
+    }
+
+    var label = '';
+    var numSpan = el.querySelector('.maq-num');
+    var rawiSpan = el.querySelector('.rawi');
+    if (numSpan) { label = numSpan.textContent.trim(); }
+    else if (rawiSpan) { label = rawiSpan.textContent.trim(); }
+    else { label = 'Nasihat ' + counter; }
+
+    var translateDiv = el.querySelector('.translate');
+    var snippet = '';
+    if (translateDiv) {
+      snippet = translateDiv.textContent.replace(/Terjemahan/i, '').trim();
+    }
+    if (snippet.length > 110) { snippet = snippet.substring(0, 110) + '…'; }
+
+    if (!groups[chapterTitle]) { groups[chapterTitle] = []; order.push(chapterTitle); }
+    groups[chapterTitle].push({
+      el: el,
+      label: label,
+      snippet: snippet,
+      searchText: el.textContent.toLowerCase()
+    });
+  });
+
+  function renderIndex(filterText) {
+    indexList.innerHTML = '';
+    var total = 0;
+    order.forEach(function (chapterTitle) {
+      var chapterItems = groups[chapterTitle].filter(function (it) {
+        return !filterText || it.searchText.indexOf(filterText) !== -1;
+      });
+      if (chapterItems.length === 0) { return; }
+      total += chapterItems.length;
+
+      var groupDiv = document.createElement('div');
+      groupDiv.className = 'index-group';
+      var h4 = document.createElement('h4');
+      h4.textContent = chapterTitle + ' (' + chapterItems.length + ')';
+      groupDiv.appendChild(h4);
+
+      var ul = document.createElement('ul');
+      chapterItems.forEach(function (it) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = '#' + it.el.id;
+        a.innerHTML = '<strong>' + it.label + '</strong> — ' + it.snippet;
+        a.addEventListener('click', function () {
+          setTimeout(function () { highlightTarget(it.el.id); }, 50);
+        });
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      groupDiv.appendChild(ul);
+      indexList.appendChild(groupDiv);
+    });
+
+    if (total === 0) {
+      var noRes = document.createElement('div');
+      noRes.className = 'no-result';
+      noRes.textContent = 'Tidak ditemukan pasal yang cocok dengan pencarian.';
+      indexList.appendChild(noRes);
+    }
+    resultCount.textContent = total + ' dari ' + items.length + ' pasal ditampilkan';
+  }
+
+  function applyFilter() {
+    var q = searchInput.value.trim().toLowerCase();
+    searchClear.style.display = q ? 'inline-block' : 'none';
+    items.forEach(function (el) {
+      if (!q) { el.style.display = ''; }
+      else { el.style.display = el.textContent.toLowerCase().indexOf(q) !== -1 ? '' : 'none'; }
+    });
+    renderIndex(q);
+    if (q && indexList.hasAttribute('hidden')) {
+      indexList.removeAttribute('hidden');
+      toggleBtn.textContent = 'Sembunyikan Indeks ▴';
+    }
+  }
+
+  function highlightTarget(id) {
+    var el = document.getElementById(id || location.hash.replace('#', ''));
+    if (!el) { return; }
+    document.querySelectorAll('.highlight').forEach(function (x) { x.classList.remove('highlight'); });
+    el.style.display = '';
+    el.classList.add('highlight');
+    setTimeout(function () { el.classList.remove('highlight'); }, 2200);
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+  searchClear.addEventListener('click', function () {
+    searchInput.value = '';
+    applyFilter();
+    searchInput.focus();
+  });
+
+  toggleBtn.addEventListener('click', function () {
+    var hidden = indexList.hasAttribute('hidden');
+    if (hidden) {
+      indexList.removeAttribute('hidden');
+      toggleBtn.textContent = 'Sembunyikan Indeks ▴';
+    } else {
+      indexList.setAttribute('hidden', '');
+      toggleBtn.textContent = 'Tampilkan Indeks Lengkap ▾';
+    }
+  });
+
+  window.addEventListener('hashchange', function () { highlightTarget(); });
+  if (location.hash) { setTimeout(function () { highlightTarget(); }, 300); }
+
+  window.addEventListener('scroll', function () {
+    backBtn.style.display = window.scrollY > 400 ? 'flex' : 'none';
+  });
+  backBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  renderIndex('');
+});
+</script>
 
 </body>
 </html>
